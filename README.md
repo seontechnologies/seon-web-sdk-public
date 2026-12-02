@@ -32,6 +32,7 @@ You can use the following script source URLs (`[source_url]`):
 
 - https://cdn.dfsdk.com/js/v6/agent.umd.js
 - https://cdn.deviceinf.com/js/v6/agent.umd.js
+- https://cdn.getdeviceinf.com/js/v6/agent.umd.js
 - https://cdn.seonintelligence.com/js/v6/agent.umd.js
 
 > [!Note]
@@ -72,7 +73,7 @@ To configure the JavaScript module, you can pass a config object to `seon.init(c
 
 | Parameter                                 | Subparameter if an object   | Description                                                                                                                                                                                                                                                    | Default value                                                                       | Note                                                                                                                                                                                                                             |
 | ----------------------------------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| dnsResolverDomain                         |                             | Other potential values: `seondfresolver.com`, `getdeviceinfresolver.com`, `seonintelligenceresolver.com`                                                                                                                                                       | _Can potentially change with minor versions!_ Current default: `seondnsresolve.com` | Only set explicitly if potential changes are undesirable for you, please note that if your site uses CSP headers, then you must set a `connect-src` directive to allow requests to this domain and all subdomains                |
+| dnsResolverDomain                         |                             | Other potential values: `seondfresolver.com`, `deviceinfresolver.com`, `getdeviceinfresolver.com`, `seonintelligenceresolver.com`                                                                                                                                                       | _Can potentially change with minor versions!_ Current default: `seondnsresolve.com` | Only set explicitly if potential changes are undesirable for you, please note that if your site uses CSP headers, then you must set a `connect-src` directive to allow requests to this domain and all subdomains                |
 | fieldTimeoutMs                            |                             | Global timeout in milliseconds                                                                                                                                                                                                                                 | `5000`                                                                              | Rely on this option, rather than wrapping the 'getSession()' call in a timeout, because this way a partial result is still generated. Recommended minimum is 2000                                                                |
 | geolocation                               |                             | Geolocation configuration object                                                                                                                                                                                                                               | _Won't be collected by default_                                                     | _Details below_                                                                                                                                                                                                                  |
 |                                           | enabled                     | Enables geolocation collection in the browser.                                                                                                                                                                                                                 | `false`                                                                             |                                                                                                                                                                                                                                  |
@@ -176,6 +177,7 @@ SEON JavaScript library collects device information and prepares a payload to us
 
 If your website uses Content Security Policy (CSP) headers, ensure that the following sources are allowed for full functionality, depending on your host configuration:
 
+- `script-src https://cdn.dfsdk.com` (required for the CDN hosted script, depending on the CDN used)
 - `connect-src *.seondnsresolve.com` (depending on the resolver domain used)
 - `worker-src blob:` (required for running fields in webworkers)
 - `img-src data: http://127.0.0.1:*` (`data:` is required, `http://127.0.0.1:*` only needed if silentMode is disabled)
@@ -186,9 +188,10 @@ If your website uses Content Security Policy (CSP) headers, ensure that the foll
 - If you use CSP (Content Security Policy) headers on your site, you must allow the following domains in `connect-src` directive for full functionality based on your host configuration.
   Default: `*.seondnsresolve.com`
   - Alternatives:
-    - dfsdk.com: `*.seondfresolver.com`
-    - deviceinf.com: `*.deviceinfresolver.com`
-    - seonintelligence.com: `*.seonintelligence.com`
+    - cdn.dfsdk.com: `*.seondfresolver.com`
+    - cdn.deviceinf.com: `*.deviceinfresolver.com`
+    - cdn.getdeviceinf.com: `*.getdeviceinfresolver.com`
+    - cdn.seonintelligence.com: `*.seonintelligenceresolver.com`
 
 # Changelog
 
