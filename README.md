@@ -195,6 +195,11 @@ If your website uses Content Security Policy (CSP) headers, ensure that the foll
 
 # Changelog
 
+## 6.13.1
+
+- Fix an issue that prevented pages from entering the back/forward cache
+- Fix false positives for `potential_fraud_browser` on certain page URLs
+
 ## 6.13.0
 
 - Add the `bot_classification` field to the response
